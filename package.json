@@ -1,0 +1,35 @@
+{
+  "name": "mcp-cursor-guard",
+  "version": "1.0.0",
+  "description": "Signed, filter-bound pagination cursors for MCP servers. Stops silent wrong-page results when an agent replays a cursor against different filters.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "main": "./src/index.js",
+  "types": "./src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "import": "./src/index.js"
+    }
+  },
+  "files": [
+    "src/index.js",
+    "src/index.d.ts",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "cursor",
+    "pagination",
+    "ai-agents",
+    "llm-tools"
+  ]
+}
