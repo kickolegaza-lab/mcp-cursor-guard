@@ -85,6 +85,10 @@ export function createCursorCodec({ secret, ttlMs = DEFAULT_TTL_MS } = {}) {
       throw new InvalidCursorError("Cursor payload is unreadable. Start again from the first page.", "unreadable");
     }
 
+    if (!payload || typeof payload !== "object" || Array.isArray(payload)) {
+      throw new InvalidCursorError("Cursor payload is unreadable. Start again from the first page.", "unreadable");
+    }
+
     if (payload.v !== CURSOR_VERSION) {
       throw new InvalidCursorError("Cursor version is no longer supported. Start again from the first page.", "bad_version");
     }
@@ -97,6 +101,10 @@ export function createCursorCodec({ secret, ttlMs = DEFAULT_TTL_MS } = {}) {
         "filter_mismatch",
       );
     }
+    if (!Number.isInteger(payload.o) || payload.o < 0) {
+      throw new InvalidCursorError("Cursor offset is invalid. Start again from the first page.", "bad_offset");
+    }
+
     return { offset: payload.o };
   }
 

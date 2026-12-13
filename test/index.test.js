@@ -1,3 +1,4 @@
+import { createHmac } from "node:crypto";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { createCursorCodec, buildListResponse, InvalidCursorError, filterFingerprint } from "../src/index.js";
@@ -81,6 +82,15 @@ test("last page has no next cursor", () => {
   });
   assert.equal(res.complete, true);
   assert.equal(res.nextCursor, null);
+});
+
+test("signed payload that is not an object is rejected, not a crash", () => {
+  const payloadB64 = Buffer.from("null", "utf8").toString("base64url");
+  const sig = createHmac("sha256", secret).update(payloadB64).digest("base64url");
+  assert.throws(
+    () => codec.decode(payloadB64 + "." + sig, null),
+    (err) => err instanceof InvalidCursorError && err.reason === "unreadable",
+  );
 });
 
 test("empty result is complete, not a broken page", () => {
