@@ -11,6 +11,8 @@ list_records(status="closed") -> offset 40 of a different result set
 
 Same shape, different rows, no warning. The model summarises it and the answer is wrong.
 
+**Want the production version?** Scoped auth, per-token rate limiting, stdio + Streamable HTTP transport and a full test suite are in the starter kit: **https://legaza.gumroad.com/l/mcp-kit — 19 EUR, one payment.**
+
 ## Install
 
 ```bash
@@ -87,7 +89,7 @@ On the way in the fingerprint is recomputed from the current filters and compare
 
 ## Scope
 
-This package is the cursor layer only. Auth, per-token rate limiting, the stdio + Streamable HTTP transport setup, and the test suite around all of it live in the starter kit: **https://legaza.gumroad.com/l/mcp-kit**
+This package is the cursor layer only. Auth, per-token rate limiting, the stdio + Streamable HTTP transport setup, and the test suite around all of it live in the starter kit (19 EUR, one payment): **https://legaza.gumroad.com/l/mcp-kit**
 
 If you only need the cursor logic, the code above is complete and MIT licensed. Use it.
 
