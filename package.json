@@ -1,11 +1,19 @@
 {
   "name": "mcp-cursor-guard",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Signed, filter-bound pagination cursors for MCP servers. Stops silent wrong-page results when an agent replays a cursor against different filters.",
   "type": "module",
   "license": "MIT",
   "engines": {
     "node": ">=20"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kickolegaza-lab/mcp-cursor-guard.git"
+  },
+  "homepage": "https://github.com/kickolegaza-lab/mcp-cursor-guard#readme",
+  "bugs": {
+    "url": "https://github.com/kickolegaza-lab/mcp-cursor-guard/issues"
   },
   "main": "./src/index.js",
   "types": "./src/index.d.ts",

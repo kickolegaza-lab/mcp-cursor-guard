@@ -13,6 +13,8 @@ Same shape, different rows, no warning. The model summarises it and the answer i
 
 **Want the production version?** Scoped auth, per-token rate limiting, stdio + Streamable HTTP transport and a full test suite are in the starter kit: **https://legaza.gumroad.com/l/mcp-kit — 19 EUR, one payment.**
 
+Source, issues and the full API: **https://github.com/kickolegaza-lab/mcp-cursor-guard** (MIT).
+
 ## Install
 
 ```bash
